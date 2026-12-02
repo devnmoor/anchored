@@ -1,0 +1,37 @@
+# Copy to settings.toml in your Anchored data folder (`anchored doctor` prints where that is).
+# Every key is optional; these are the defaults. ANCHORED_<KEY> environment variables override.
+
+# --- session ---
+distraction_limit_seconds = 300   # time away before the alert
+min_session_minutes = 25
+sustain_seconds = 45              # stay back this long for a return to count
+return_timeout_seconds = 300      # no return by then = the style earns reward 0
+
+# --- learning ---
+policy = "thompson"               # thompson | ucb1 | fixed
+default_style = "urgency"         # where new users start: urgency | specificity | momentum | social
+discount = 1.0                    # < 1 fades old evidence, for preferences that drift
+reward_tau_seconds = 60           # reward = exp(-return_latency / tau)
+
+# --- alerts and breaks ---
+alert_min_display_seconds = 5
+break_ratio = 0.2                 # 1 break minute earned per 5 focused minutes
+break_minutes = 5
+reset_break_minutes = 2
+
+# --- vision model ---
+model = "gpt-5.6-luna"
+llm_timeout_seconds = 30
+capture_max_width = 1600
+focus_capture_interval_seconds = 20
+keep_captures = false
+
+# --- opt-in features ---
+focus_lock = false
+lock_grace_seconds = 10
+gaze = false
+camera_index = 0
+away_grace_seconds = 10
+server_url = ""                   # e.g. "https://anchored-relay.example.com"
+server_token = ""
+display_name = ""
