@@ -1,2 +1,26 @@
+# secrets
 .env
+*.env
+
+# runtime data (Anchored stores these in your user data folder, but older versions wrote here)
 captures/
+log.json
+*.png.tmp
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# os
+.DS_Store
+Thumbs.db
+
+# keep docs images
+!docs/*.png
